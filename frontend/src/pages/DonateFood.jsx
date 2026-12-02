@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom"
 import { z } from "zod"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Button } from "../components/ui/button"
-import { addDonation } from "../api/axios"
+import { addDonation } from "../services/donationService"
 
 const schema = z.object({
   foodName:    z.string().min(1, "Food name is required."),

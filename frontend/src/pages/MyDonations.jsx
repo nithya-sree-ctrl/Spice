@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react"
-import { getDonations, updateDonation, deleteDonation } from "../api/axios"
+import { getDonations, updateDonation, deleteDonation } from "../services/donationService"
 import { Button } from "../components/ui/button"
 
 const fields = [
@@ -28,7 +28,7 @@ export default function MyDonations() {
       setLoading(true)
       setError(null)
       const res = await getDonations()
-      setDonations(res.data.data)
+      setDonations(res.data)
     } catch (err) {
       setError(err.response?.data?.message || err.message)
     } finally {
@@ -66,7 +66,7 @@ export default function MyDonations() {
       setEditError(null)
       const res = await updateDonation(id, editForm)
       setDonations((prev) =>
-        prev.map((d) => (d._id === id ? res.data.data : d))
+        prev.map((d) => (d._id === id ? res.data : d))
       )
       setEditingId(null)
       setEditForm({})

@@ -16,4 +16,4 @@ router.get("/:id", getDonation)
 router.put("/:id", validateSchema, updateDonation)
 router.delete("/:id", deleteDonation)
 
-export default router
+export default router;

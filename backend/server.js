@@ -1,18 +1,17 @@
-import mongoose from "mongoose"
-import app from "./app.js"
+import dotenv from "dotenv";
+import mongoose from "mongoose";
+import app from "./app.js";
 
-const PORT = 5000
-const MONGO_URI = "mongodb://127.0.0.1:27017/foodrescue"
+dotenv.config();
 
-mongoose
-  .connect(MONGO_URI)
-  .then(() => {
-    console.log("MongoDB connected successfully")
-    app.listen(PORT, () => {
-      console.log(`FoodRescue backend running at http://localhost:${PORT}`)
+mongoose.connect(process.env.MONGO_URI)
+    .then(() => {
+        console.log("MongoDB connected successfully");
+
+        app.listen(5000, () => {
+            console.log("Server running on port 5000");
+        });
     })
-  })
-  .catch((err) => {
-    console.error("MongoDB connection error:", err.message)
-    process.exit(1)
-  })
+    .catch((error) => {
+        console.log(error.message);
+    });

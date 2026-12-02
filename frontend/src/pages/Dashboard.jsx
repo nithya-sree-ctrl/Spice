@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react"
 import { useNavigate } from "react-router-dom"
 import { Button } from "../components/ui/button"
-import api, { getDonations } from "../api/axios"
+import api from "../api/axios"
+import { getDonations } from "../services/donationService"
 
 export default function Dashboard() {
   const navigate = useNavigate()
@@ -17,7 +18,7 @@ export default function Dashboard() {
       .catch((err) => setApiError(err.message))
 
     getDonations()
-      .then((res) => setStats({ total: res.data.data.length }))
+      .then((res) => setStats({ total: res.data.length }))
       .catch(() => {})
   }, [])
 
