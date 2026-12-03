@@ -1,11 +1,12 @@
 import express from "express"
 import cors from "cors"
 import donationRouter from "./route/donationRouter.js"
+import authRoutes from "./route/authRoutes.js"
 import errorHandler from "./middleware/errorHandler.js"
 
 const app = express()
 
-app.use(cors({ origin: "http://localhost:5173" }))
+app.use(cors({ origin: ["http://localhost:5173", "http://localhost:5174"] }))
 app.use(express.json())
 
 app.get("/api/health", (req, res) => {
@@ -13,6 +14,7 @@ app.get("/api/health", (req, res) => {
 })
 
 app.use("/api/donations", donationRouter)
+app.use("/api/auth", authRoutes)
 
 app.use(errorHandler)
 

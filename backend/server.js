@@ -1,17 +1,28 @@
+import dns from "node:dns";
 import dotenv from "dotenv";
 import mongoose from "mongoose";
 import app from "./app.js";
 
 dotenv.config();
 
-mongoose.connect(process.env.MONGO_URI)
-    .then(() => {
-        console.log("MongoDB connected successfully");
+dns.setServers(["8.8.8.8", "8.8.4.4","0.0.0.0"]);
 
-        app.listen(5000, () => {
-            console.log("Server running on port 5000");
+const PORT = process.env.PORT || 5000;
+const MONGO_URL = process.env.MONGO_URL;
+
+if (!MONGO_URL) {
+    console.log("MONGO_URL is missing in .env file");
+    process.exit(1);
+}
+
+mongoose.connect(MONGO_URL)
+    .then(() => {
+        console.log("MongoDB Atlas connected successfully");
+
+        app.listen(PORT, () => {
+            console.log(`Server running on Port ${PORT}`);
         });
     })
     .catch((error) => {
-        console.log(error.message);
+        console.log("MongoDB Error:", error.message);
     });

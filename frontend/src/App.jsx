@@ -7,6 +7,7 @@ import DonateFood from "./pages/DonateFood"
 import AvailableFood from "./pages/AvailableFood"
 import MyDonations from "./pages/MyDonations"
 import Requests from "./pages/Requests"
+import Register from "./pages/Register"
 
 export default function App() {
   return (
@@ -23,6 +24,7 @@ export default function App() {
               <Route path="/available-food" element={<AvailableFood />} />
               <Route path="/my-donations" element={<MyDonations />} />
               <Route path="/requests" element={<Requests />} />
+              <Route path="/register" element={<Register />} />
             </Routes>
           </main>
         </div>

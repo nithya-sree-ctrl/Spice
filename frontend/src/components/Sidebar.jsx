@@ -6,6 +6,7 @@ const links = [
   { label: "Available Food", to: "/available-food" },
   { label: "My Donations", to: "/my-donations" },
   { label: "Requests", to: "/requests" },
+  { label: "Registration", to: "/register" },
 ]
 
 export default function Sidebar() {
