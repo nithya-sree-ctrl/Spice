@@ -1,29 +1,42 @@
 import path from "path"
+import fs from "fs"
 import multer from "multer"
+import { fileURLToPath } from "url"
 
-const storage = multer.memoryStorage()
+const __filename = fileURLToPath(import.meta.url)
+const __dirname  = path.dirname(__filename)
 
-const fileFilter = (req, file, cb) => {
-    if (!file || !file.originalname) {
-        return cb(new Error("Invalid file."), false)
-    }
+const uploadsDir = path.join(__dirname, "..", "uploads")
 
-    const allowedExtensions = [".jpg", ".jpeg", ".png", ".gif", ".webp"]
-    const ext = path.extname(file.originalname).toLowerCase()
+if (!fs.existsSync(uploadsDir)) {
+    fs.mkdirSync(uploadsDir, { recursive: true })
+}
 
-    if (allowedExtensions.includes(ext)) {
+const storage = multer.diskStorage({
+    destination: (_req, _file, cb) => {
+        cb(null, uploadsDir)
+    },
+    filename: (_req, file, cb) => {
+        const unique = `${Date.now()}-${Math.round(Math.random() * 1e9)}`
+        const ext    = path.extname(file.originalname).toLowerCase()
+        cb(null, `${unique}${ext}`)
+    },
+})
+
+const fileFilter = (_req, file, cb) => {
+    const allowed = [".jpg", ".jpeg", ".png", ".webp"]
+    const ext     = path.extname(file.originalname).toLowerCase()
+    if (allowed.includes(ext)) {
         cb(null, true)
     } else {
-        cb(new Error("Only image files are allowed: jpg, jpeg, png, gif, webp"), false)
+        cb(new Error("Only image files are allowed: jpg, jpeg, png, webp"), false)
     }
 }
 
 const upload = multer({
     storage,
     fileFilter,
-    limits: {
-        fileSize: 5 * 1024 * 1024,
-    },
+    limits: { fileSize: 5 * 1024 * 1024 },
 })
 
 export default upload

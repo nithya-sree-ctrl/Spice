@@ -1,24 +1,18 @@
 import { useState } from "react"
+import { Link } from "react-router-dom"
 import axios from "axios"
 import { Button } from "../components/ui/button"
 
 const BASE_URL = import.meta.env.VITE_BASE_URL
 
 function getFriendlyError(err) {
-    // No response — server is down or CORS blocked
-    if (!err.response) {
-        return "Unable to connect to the server. Please try again."
-    }
-
+    if (!err.response) return "Unable to connect to the server. Please try again."
     const message = err.response?.data?.message
-    const status  = err.response?.status
-
     if (message) return message
-
+    const status = err.response?.status
     if (status === 409) return "This email is already registered."
     if (status === 400) return "Please fill in all required fields."
     if (status === 500) return "Registration could not be completed due to a server error."
-
     return "Registration failed. Please try again."
 }
 
@@ -55,7 +49,11 @@ export default function Register() {
 
         try {
             setSubmitting(true)
-            const response = await axios.post(`${BASE_URL}/api/auth/register`, form)
+            const response = await axios.post(
+                `${BASE_URL}/api/auth/register`,
+                form,
+                { withCredentials: true }
+            )
             setMessage(response.data.message)
             setForm({ name: "", email: "", password: "" })
         } catch (err) {
@@ -118,6 +116,13 @@ export default function Register() {
                     {submitting ? "Registering..." : "Register"}
                 </Button>
             </form>
+
+            <p className="mt-4 text-sm text-gray-500">
+                Already have an account?{" "}
+                <Link to="/login" className="text-green-600 hover:underline">
+                    Login here
+                </Link>
+            </p>
         </div>
     )
 }

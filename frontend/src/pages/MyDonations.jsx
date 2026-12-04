@@ -212,6 +212,7 @@ export default function MyDonations() {
                                         src={donation.imageUrl}
                                         alt={donation.foodName}
                                         className="w-full max-h-48 object-cover rounded-md mb-3 border border-green-100"
+                                        onError={(e) => { e.target.style.display = "none" }}
                                     />
                                 )}
 
